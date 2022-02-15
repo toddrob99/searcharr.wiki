@@ -1,4 +1,4 @@
-# Version: 2.0-b3
+# Version: 2.0-b4
 Availability: [beta branch](https://github.com/toddrob99/searcharr/tree/beta) and docker tag: [toddrob/searcharr:beta](https://hub.docker.com/r/toddrob/searcharr/tags)
 
 ## New Features
