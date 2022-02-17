@@ -52,6 +52,23 @@
   * Options: `True` or `False`
   * Example: `sonarr_tag_with_username = True`
   * Note: Tag format will be `searcharr-<username>` if the user has a Telegram username, otherwise `searcharr-<userid>` (the user's numeric Telegram user id)
+* `sonarr_forced_tags`
+  * Tags that Searcharr should add to every series
+  * Type: list
+  * Example: `sonarr_forced_tags = ["searcharr", "friends-and-family"]`
+  * Example: `sonarr_forced_tags = []` (to not force the addition of any tags)
+* `sonarr_allow_user_to_select_tags`
+  * Allow the user to select one or more tags when adding a series
+  * Type: bool
+  * Example: `sonarr_allow_user_to_select_tags = True`
+  * Example: `sonarr_allow_user_to_select_tags = False`
+* `sonarr_user_selectable_tags`
+  * Tags to present to the user when adding a series
+  * Type: list
+  * Example: `sonarr_user_selectable_tags = []` (to allow user to select from all tags that exist in Sonarr)
+  * Example: `sonarr_user_selectable_tags = ["tag-1", "tag-2"]`
+  * Note: Tags added to this list will be created in Sonarr if they don't already exist
+  * Note: Leave the list empty to allow the user to select from all tags that exist in Sonarr
 * `sonarr_series_command_aliases`
   * Set the command(s) the bot should honor for adding series to Sonarr
   * Type: list
@@ -105,6 +122,23 @@
   * Options: `True` or `False`
   * Example: `radarr_tag_with_username = True`
   * Note: Tag format will be `searcharr-<username>` if the user has a Telegram username, otherwise `searcharr-<userid>` (the user's numeric Telegram user id)
+* `radarr_forced_tags`
+  * Tags that Searcharr should add to every movie
+  * Type: list
+  * Example: `radarr_forced_tags = ["searcharr", "friends-and-family"]`
+  * Example: `radarr_forced_tags = []` (to not force the addition of any tags)
+* `radarr_allow_user_to_select_tags`
+  * Allow the user to select one or more tags when adding a movie
+  * Type: bool
+  * Example: `radarr_allow_user_to_select_tags = True`
+  * Example: `radarr_allow_user_to_select_tags = False`
+* `radarr_user_selectable_tags`
+  * Tags to present to the user when adding a movie
+  * Type: list
+  * Example: `radarr_user_selectable_tags = []` (to allow user to select from all tags that exist in Radarr)
+  * Example: `radarr_user_selectable_tags = ["tag-1", "tag-2"]`
+  * Note: Tags added to this list will be created in Radarr if they don't already exist
+  * Note: Leave the list empty to allow the user to select from all tags that exist in Radarr
 * `radarr_min_availability`
   * Configure the "minimum availability" for movies added to Radarr
   * Type: string
