@@ -17,17 +17,20 @@
   * Set the command(s) the bot should honor for authentication
   * Type: list
   * Example: `searcharr_start_command_aliases = ["start"]`
-  * Example: `searcharr_start_command_aliases = ["começar"]`
+  * Example: `searcharr_start_command_aliases = ["comecar"]`
+  * Note: Telegram does not support diacritical characters for commands.
 * `searcharr_help_command_aliases` (v2.1+)
   * Set the command(s) the bot should honor for help
   * Type: list
   * Example: `searcharr_help_command_aliases = ["help"]`
   * Example: `searcharr_help_command_aliases = ["ajuda"]`
+  * Note: Telegram does not support diacritical characters for commands.
 * `searcharr_users_command_aliases` (v2.1+)
   * Set the command(s) the bot should honor for user management
   * Type: list
   * Example: `searcharr_users_command_aliases = ["users"]`
-  * Example: `searcharr_users_command_aliases = ["usuários"]`
+  * Example: `searcharr_users_command_aliases = ["usuarios"]`
+  * Note: Telegram does not support diacritical characters for commands.
 
 # Telegram
 * `tgram_token`
@@ -97,6 +100,7 @@
   * Example: `sonarr_series_command_aliases = ["series", "tv"]`
   * Example: `sonarr_series_command_aliases = ["tv", "anime"]`
   * Example: `sonarr_series_command_aliases = ["anime"]`
+  * Note: Telegram does not support diacritical characters for commands.
 * `sonarr_series_paths`
   * Root folders users can pick from when adding a series to Sonarr
   * Type: list
@@ -171,6 +175,7 @@
   * Example: `radarr_movie_command_aliases = ["movie"]`
   * Example: `radarr_movie_command_aliases = ["movie", "m"]`
   * Example: `radarr_movie_command_aliases = ["m"]`
+  * Note: Telegram does not support diacritical characters for commands.
 * `radarr_movie_paths`
   * Root folders users can pick from when adding a movie to Radarr
   * Type: list
