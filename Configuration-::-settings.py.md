@@ -7,6 +7,12 @@
   * Used to authenticate as admin to manage users (`/start <admin_password>`)
   * Type: string
   * Example: `searcharr_admin_password = "super secret admin password goes here"`
+* `searcharr_language` (added in v2.1)
+  * Tells Searcharr what language to use when sending messages to end users
+  * Type: string
+  * Example: `searcharr_language=en-us`
+  * Example: `searcharr_language=pt-br`
+  * Note: See [Language Translations](https://github.com/toddrob99/searcharr/wiki/Language-Translations) for additional information
 
 # Telegram
 * `tgram_token`
