@@ -23,6 +23,11 @@
   * Type: list
   * Example: `searcharr_help_command_aliases = ["help"]`
   * Example: `searcharr_help_command_aliases = ["ajuda"]`
+* `searcharr_users_command_aliases` (v2.1+)
+  * Set the command(s) the bot should honor for user management
+  * Type: list
+  * Example: `searcharr_users_command_aliases = ["users"]`
+  * Example: `searcharr_users_command_aliases = ["usuários"]`
 
 # Telegram
 * `tgram_token`
