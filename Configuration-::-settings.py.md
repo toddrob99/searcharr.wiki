@@ -7,12 +7,22 @@
   * Used to authenticate as admin to manage users (`/start <admin_password>`)
   * Type: string
   * Example: `searcharr_admin_password = "super secret admin password goes here"`
-* `searcharr_language` (added in v2.1)
+* `searcharr_language` (v2.1+)
   * Tells Searcharr what language to use when sending messages to end users
   * Type: string
   * Example: `searcharr_language=en-us`
   * Example: `searcharr_language=pt-br`
   * Note: See [Language Translations](https://github.com/toddrob99/searcharr/wiki/Language-Translations) for additional information
+* `searcharr_start_command_aliases` (v2.1+)
+  * Set the command(s) the bot should honor for authentication
+  * Type: list
+  * Example: `searcharr_start_command_aliases = ["start"]`
+  * Example: `searcharr_start_command_aliases = ["começar"]`
+* `searcharr_help_command_aliases` (v2.1+)
+  * Set the command(s) the bot should honor for help
+  * Type: list
+  * Example: `searcharr_help_command_aliases = ["help"]`
+  * Example: `searcharr_help_command_aliases = ["ajuda"]`
 
 # Telegram
 * `tgram_token`
