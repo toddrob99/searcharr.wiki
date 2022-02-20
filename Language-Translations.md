@@ -1,1 +1,3 @@
-Language translations are supported in Searcharr v2.1+. The default language is English (en-us). To use a different language, set `searcharr_language` in `settings.py` to another supported language. You can find the supported languages in the [lang folder](https://github.com/toddrob99/searcharr/tree/main/lang); use the filename without the `.yml` extension (e.g. for `en-us.yml` use `searcharr_language=en-us`).
+Language translations are supported for messages sent to end users in Searcharr v2.1+. The default language is English (en-us). To use a different language, set `searcharr_language` in `settings.py` to another supported language. You can find the supported languages in the [lang folder](https://github.com/toddrob99/searcharr/tree/main/lang); use the filename without the `.yml` extension (e.g. for `en-us.yml` use `searcharr_language=en-us`).
+
+Logs are still English-only.
