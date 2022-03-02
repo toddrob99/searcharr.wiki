@@ -10,8 +10,8 @@
 * `searcharr_language` (v2.1+)
   * Tells Searcharr what language to use when sending messages to end users
   * Type: string
-  * Example: `searcharr_language=en-us`
-  * Example: `searcharr_language=pt-br`
+  * Example: `searcharr_language="en-us"`
+  * Example: `searcharr_language="pt-br"`
   * Note: See [Language Translations](https://github.com/toddrob99/searcharr/wiki/Language-Translations) for additional information
 * `searcharr_start_command_aliases` (v2.1+)
   * Set the command(s) the bot should honor for authentication
