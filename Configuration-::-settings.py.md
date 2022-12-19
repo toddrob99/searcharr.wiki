@@ -108,7 +108,11 @@
   * Example: `sonarr_series_paths = ["/tv"]`
   * Note: You can use the root folder id or the full path, but the path must match exactly what's in Sonarr
   * Note: Leave the list empty to enable all root folders configured in Sonarr (e.g. `sonarr_series_paths = []`)
-
+* `sonarr_season_monitor_prompt`
+  * Allow user to monitor All, First, or Latest Season(s) when adding a series to Sonarr
+  * Type: boolean
+  * Options: `True` or `False`
+  * Example: `sonarr_season_monitor_prompt = True`
 # Radarr
 * `radarr_enabled`
   * Enable Radarr integration in Searcharr
