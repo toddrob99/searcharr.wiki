@@ -121,7 +121,7 @@
   * Example: `radarr_url = "http://192.168.0.100:7878"`
   * Example: `radarr_url = "http://192.168.0.100/radarr"`
 * `radarr_api_key`
-  * API key Searcharr should use to interact with the RadarrAPI
+  * API key Searcharr should use to interact with the Radarr API
   * Type: string
   * Example: `radarr_api_key = "9098576385d18446b7d2617b42e5cef1"`
 * `radarr_quality_profile_id`
@@ -183,3 +183,73 @@
   * Example: `radarr_movie_paths = ["/movies"]`
   * Note: You can use the root folder id or the full path, but the path must match exactly what's in Radarr
   * Note: Leave the list empty to enable all root folders configured in Radarr (e.g. `radarr_movie_paths = []`)
+
+# Readarr
+* `readarr_enabled`
+  * Enable Readarr integration in Searcharr
+  * Type: boolean
+  * Options: `True` or `False`
+  * Example: `readarr_enabled = True`
+* `readarr_url`
+  * The URL your Searcharr bot should use to connect to Readarr
+  * Type: string
+  * Example: `readarr_url = "http://192.168.0.100:8787"`
+  * Example: `readarr_url = "http://192.168.0.100/readarr"`
+* `readarr_api_key`
+  * API key Searcharr should use to interact with the Readarr API
+  * Type: string
+  * Example: `readarr_api_key = "9098576385d18446b7d2617b42e5cef1"`
+* `readarr_quality_profile_id`
+  * Readarr quality profile(s) to make available through Searcharr
+  * Type: List (also allows a single string)
+  * Example: `readarr_quality_profile_id = ["eBook", "Spoken"]`
+  * Note: You can use the exact profile name or profile id (or a mix)
+  * Note: Include multiple profiles in the list to allow the user to choose
+  * Note: Include only one profile in the list to prevent users from choosing
+* `readarr_add_monitored`
+  * Add series to Readarr as "monitored"
+  * Type: boolean
+  * Options: `True` or `False`
+  * Example: `readarr_add_monitored = True`
+* `readarr_search_on_add`
+  * Tell Readarr to start searching for each movie when it's added
+  * Type: boolean
+  * Options: `True` or `False`
+  * Example: `readarr_add_monitored = True`
+* `readarr_tag_with_username`
+  * Add a tag to each book added to Readarr, indicating which Telegram user added the book
+  * Type: boolean
+  * Options: `True` or `False`
+  * Example: `readarr_tag_with_username = True`
+  * Note: Tag format will be `searcharr-<username>` if the user has a Telegram username, otherwise `searcharr-<userid>` (the user's numeric Telegram user id)
+* `readarr_forced_tags`
+  * Tags that Searcharr should add to every book
+  * Type: list
+  * Example: `readarr_forced_tags = ["searcharr", "friends-and-family"]`
+  * Example: `readarr_forced_tags = []` (to not force the addition of any tags)
+* `readarr_allow_user_to_select_tags`
+  * Allow the user to select one or more tags when adding a book
+  * Type: bool
+  * Example: `readarr_allow_user_to_select_tags = True`
+  * Example: `readarr_allow_user_to_select_tags = False`
+* `readarr_user_selectable_tags`
+  * Tags to present to the user when adding a book
+  * Type: list
+  * Example: `readarr_user_selectable_tags = []` (to allow user to select from all tags that exist in Radarr)
+  * Example: `readarr_user_selectable_tags = ["tag-1", "tag-2"]`
+  * Note: Tags added to this list will be created in Readarr if they don't already exist
+  * Note: Leave the list empty to allow the user to select from all tags that exist in Readarr
+* `readarr_book_command_aliases`
+  * Set the command(s) the bot should honor for adding books to Readarr
+  * Type: list
+  * Example: `readarr_movie_command_aliases = ["book"]`
+  * Example: `readarr_movie_command_aliases = ["book", "b"]`
+  * Example: `readarr_movie_command_aliases = ["b"]`
+  * Note: Telegram does not support diacritical characters for commands.
+* `readarr_book_paths`
+  * Root folders users can pick from when adding a book to Readarr
+  * Type: list
+  * Example: `readarr_book_paths = ["/books", "/other-books"]`
+  * Example: `readarr_movie_paths = ["/books"]`
+  * Note: You can use the root folder id or the full path, but the path must match exactly what's in Readarr
+  * Note: Leave the list empty to enable all root folders configured in Readarr (e.g. `readarr_book_paths = []`)
