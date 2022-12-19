@@ -210,6 +210,13 @@
   * Note: You can use the exact profile name or profile id (or a mix)
   * Note: Include multiple profiles in the list to allow the user to choose
   * Note: Include only one profile in the list to prevent users from choosing
+* `readarr_metadata_profile_id`
+  * Readarr metadata profile(s) to make available through Searcharr
+  * Type: List (also allows a single string)
+  * Example: `readarr_metadata_profile_id = ["Standard"]`
+  * Note: You can use the exact profile name or profile id (or a mix)
+  * Note: Include multiple profiles in the list to allow the user to choose
+  * Note: Include only one profile in the list to prevent users from choosing
 * `readarr_add_monitored`
   * Add series to Readarr as "monitored"
   * Type: boolean
