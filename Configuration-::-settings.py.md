@@ -253,9 +253,9 @@
 * `readarr_book_command_aliases`
   * Set the command(s) the bot should honor for adding books to Readarr
   * Type: list
-  * Example: `readarr_movie_command_aliases = ["book"]`
-  * Example: `readarr_movie_command_aliases = ["book", "b"]`
-  * Example: `readarr_movie_command_aliases = ["b"]`
+  * Example: `readarr_book_command_aliases = ["book"]`
+  * Example: `readarr_book_command_aliases = ["book", "b"]`
+  * Example: `readarr_book_command_aliases = ["b"]`
   * Note: Telegram does not support diacritical characters for commands.
 * `readarr_book_paths`
   * Root folders users can pick from when adding a book to Readarr
