@@ -1,0 +1,5 @@
+From [here](https://github.com/toddrob99/searcharr/issues/50#issuecomment-1577859646)
+
+Important parts shown. Basically you need to setup some directories for it to store data. Mine are on a dataset on a mirrored ssd which makes things faster. [and good deeds do have rewards as while pasting these I realized my /apps/logs internal mount had a typo to "/appps/logs" so fix that part.] The settings.py file is a copy of the https://github.com/toddrob99/searcharr/blob/main/settings-sample.py edited to match my sonarr, radarr etc. You'll need a telegram bot obviously...a google on "botfather" will probably find tutorials on how to set one up.
+
+![2023-06-05_23-42](https://user-images.githubusercontent.com/4558832/243540653-ef5eedb6-0bc4-4a96-b832-d92287433661.png) ![2023-06-05_23-43](https://user-images.githubusercontent.com/4558832/243540655-4dfd64dc-6628-422e-b46d-322352788fc8.png) ![2023-06-05_23-43_1](https://user-images.githubusercontent.com/4558832/243540656-6738bd54-7b4a-4427-9ac0-97d3f5f04a68.png)
