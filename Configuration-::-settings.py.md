@@ -1,266 +1,80 @@
-# Searcharr Bot
-* `searcharr_password`
-  * Used to authenticate as a regular user to add series/movies (`/start <password>`)
-  * Type: string
-  * Example: `searcharr_password = "this is my secret password"`
-* `searcharr_admin_password`
-  * Used to authenticate as admin to manage users (`/start <admin_password>`)
-  * Type: string
-  * Example: `searcharr_admin_password = "super secret admin password goes here"`
-* `searcharr_language` (v2.1+)
-  * Tells Searcharr what language to use when sending messages to end users
-  * Type: string
-  * Example: `searcharr_language="en-us"`
-  * Example: `searcharr_language="pt-br"`
-  * Note: See [Language Translations](https://github.com/toddrob99/searcharr/wiki/Language-Translations) for additional information
-* `searcharr_start_command_aliases` (v2.1+)
-  * Set the command(s) the bot should honor for authentication
-  * Type: list
-  * Example: `searcharr_start_command_aliases = ["start"]`
-  * Example: `searcharr_start_command_aliases = ["comecar"]`
-  * Note: Telegram does not support diacritical characters for commands.
-* `searcharr_help_command_aliases` (v2.1+)
-  * Set the command(s) the bot should honor for help
-  * Type: list
-  * Example: `searcharr_help_command_aliases = ["help"]`
-  * Example: `searcharr_help_command_aliases = ["ajuda"]`
-  * Note: Telegram does not support diacritical characters for commands.
-* `searcharr_users_command_aliases` (v2.1+)
-  * Set the command(s) the bot should honor for user management
-  * Type: list
-  * Example: `searcharr_users_command_aliases = ["users"]`
-  * Example: `searcharr_users_command_aliases = ["usuarios"]`
-  * Note: Telegram does not support diacritical characters for commands.
+# Configuration
 
-# Telegram
-* `tgram_token`
-  * This is your Telegram bot token
-  * Type: string
-  * Example: `tgram_token = "1000000000:ABCDEFGHIJKLMNOPQRSTUVWXYZ"`
+Searcharr supports Sonarr and Radarr. Readarr support was removed in v3.4.0.
 
-# Sonarr
-* `sonarr_enabled`
-  * Enable Sonarr integration in Searcharr
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `sonarr_enabled = True`
-* `sonarr_url`
-  * The URL your Searcharr bot should use to connect to Sonarr
-  * Type: string
-  * Example: `sonarr_url = "http://192.168.0.100:8989"`
-  * Example: `sonarr_url = "http://192.168.0.100/sonarr"`
-* `sonarr_api_key`
-  * API key Searcharr should use to interact with the Sonarr API
-  * Type: string
-  * Example: `sonarr_api_key = "9098576385d18446b7d2617b42e5cef1"`
-* `sonarr_quality_profile_id`
-  * Sonarr quality profile(s) to make available through Searcharr
-  * Type: List (also allows a single string)
-  * Example: `sonarr_quality_profile_id = ["HD - 720p/1080p", "Ultra-HD", "Any"]`
-  * Note: You can use the exact profile name or profile id (or a mix)
-  * Note: Include multiple profiles in the list to allow the user to choose
-  * Note: Include only one profile in the list to prevent users from choosing
-* `sonarr_add_monitored`
-  * Add series to Sonarr as "monitored"
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `sonarr_add_monitored = True`
-* `sonarr_search_on_add`
-  * Tell Sonarr to start searching for each series when it's added
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `sonarr_search_on_add = True`
-* `sonarr_tag_with_username`
-  * Add a tag to each series added to Sonarr, indicating which Telegram user added the series
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `sonarr_tag_with_username = True`
-  * Note: Tag format will be `searcharr-<username>` if the user has a Telegram username, otherwise `searcharr-<userid>` (the user's numeric Telegram user id)
-* `sonarr_forced_tags`
-  * Tags that Searcharr should add to every series
-  * Type: list
-  * Example: `sonarr_forced_tags = ["searcharr", "friends-and-family"]`
-  * Example: `sonarr_forced_tags = []` (to not force the addition of any tags)
-* `sonarr_allow_user_to_select_tags`
-  * Allow the user to select one or more tags when adding a series
-  * Type: bool
-  * Example: `sonarr_allow_user_to_select_tags = True`
-  * Example: `sonarr_allow_user_to_select_tags = False`
-* `sonarr_user_selectable_tags`
-  * Tags to present to the user when adding a series
-  * Type: list
-  * Example: `sonarr_user_selectable_tags = []` (to allow user to select from all tags that exist in Sonarr)
-  * Example: `sonarr_user_selectable_tags = ["tag-1", "tag-2"]`
-  * Note: Tags added to this list will be created in Sonarr if they don't already exist
-  * Note: Leave the list empty to allow the user to select from all tags that exist in Sonarr
-* `sonarr_series_command_aliases`
-  * Set the command(s) the bot should honor for adding series to Sonarr
-  * Type: list
-  * Example: `sonarr_series_command_aliases = ["series"]`
-  * Example: `sonarr_series_command_aliases = ["series", "tv"]`
-  * Example: `sonarr_series_command_aliases = ["tv", "anime"]`
-  * Example: `sonarr_series_command_aliases = ["anime"]`
-  * Note: Telegram does not support diacritical characters for commands.
-* `sonarr_series_paths`
-  * Root folders users can pick from when adding a series to Sonarr
-  * Type: list
-  * Example: `sonarr_series_paths = ["/tv", "/anime"]`
-  * Example: `sonarr_series_paths = ["/tv"]`
-  * Note: You can use the root folder id or the full path, but the path must match exactly what's in Sonarr
-  * Note: Leave the list empty to enable all root folders configured in Sonarr (e.g. `sonarr_series_paths = []`)
-* `sonarr_season_monitor_prompt` (v2.0+)
-  * Allow user to monitor All, First, or Latest Season(s) when adding a series to Sonarr
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `sonarr_season_monitor_prompt = True`
-# Radarr
-* `radarr_enabled`
-  * Enable Radarr integration in Searcharr
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `radarr_enabled = True`
-* `radarr_url`
-  * The URL your Searcharr bot should use to connect to Radarr
-  * Type: string
-  * Example: `radarr_url = "http://192.168.0.100:7878"`
-  * Example: `radarr_url = "http://192.168.0.100/radarr"`
-* `radarr_api_key`
-  * API key Searcharr should use to interact with the Radarr API
-  * Type: string
-  * Example: `radarr_api_key = "9098576385d18446b7d2617b42e5cef1"`
-* `radarr_quality_profile_id`
-  * Radarr quality profile(s) to make available through Searcharr
-  * Type: List (also allows a single string)
-  * Example: `radarr_quality_profile_id = ["HD - 720p/1080p", "Ultra-HD", "Any"]`
-  * Note: You can use the exact profile name or profile id (or a mix)
-  * Note: Include multiple profiles in the list to allow the user to choose
-  * Note: Include only one profile in the list to prevent users from choosing
-* `radarr_add_monitored`
-  * Add series to Radarr as "monitored"
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `radarr_add_monitored = True`
-* `radarr_search_on_add`
-  * Tell Radarr to start searching for each movie when it's added
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `radarr_add_monitored = True`
-* `radarr_tag_with_username`
-  * Add a tag to each movie added to Radarr, indicating which Telegram user added the movie
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `radarr_tag_with_username = True`
-  * Note: Tag format will be `searcharr-<username>` if the user has a Telegram username, otherwise `searcharr-<userid>` (the user's numeric Telegram user id)
-* `radarr_forced_tags`
-  * Tags that Searcharr should add to every movie
-  * Type: list
-  * Example: `radarr_forced_tags = ["searcharr", "friends-and-family"]`
-  * Example: `radarr_forced_tags = []` (to not force the addition of any tags)
-* `radarr_allow_user_to_select_tags`
-  * Allow the user to select one or more tags when adding a movie
-  * Type: bool
-  * Example: `radarr_allow_user_to_select_tags = True`
-  * Example: `radarr_allow_user_to_select_tags = False`
-* `radarr_user_selectable_tags`
-  * Tags to present to the user when adding a movie
-  * Type: list
-  * Example: `radarr_user_selectable_tags = []` (to allow user to select from all tags that exist in Radarr)
-  * Example: `radarr_user_selectable_tags = ["tag-1", "tag-2"]`
-  * Note: Tags added to this list will be created in Radarr if they don't already exist
-  * Note: Leave the list empty to allow the user to select from all tags that exist in Radarr
-* `radarr_min_availability`
-  * Configure the "minimum availability" for movies added to Radarr
-  * Type: string
-  * Options: `"announced"`, `"inCinemas"`, `"released"`
-  * Example: `radarr_min_availability = "released"`
-* `radarr_movie_command_aliases`
-  * Set the command(s) the bot should honor for adding movies to Radarr
-  * Type: list
-  * Example: `radarr_movie_command_aliases = ["movie"]`
-  * Example: `radarr_movie_command_aliases = ["movie", "m"]`
-  * Example: `radarr_movie_command_aliases = ["m"]`
-  * Note: Telegram does not support diacritical characters for commands.
-* `radarr_movie_paths`
-  * Root folders users can pick from when adding a movie to Radarr
-  * Type: list
-  * Example: `radarr_movie_paths = ["/movies", "/other-movies"]`
-  * Example: `radarr_movie_paths = ["/movies"]`
-  * Note: You can use the root folder id or the full path, but the path must match exactly what's in Radarr
-  * Note: Leave the list empty to enable all root folders configured in Radarr (e.g. `radarr_movie_paths = []`)
+For file-based configuration, copy [settings-sample.py](https://github.com/toddrob99/searcharr/blob/beta/settings-sample.py) to **data/settings.py** and edit its values. The data directory is mounted at /app/data in Docker.
 
-# Readarr (v3.0+)
-* `readarr_enabled`
-  * Enable Readarr integration in Searcharr
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `readarr_enabled = True`
-* `readarr_url`
-  * The URL your Searcharr bot should use to connect to Readarr
-  * Type: string
-  * Example: `readarr_url = "http://192.168.0.100:8787"`
-  * Example: `readarr_url = "http://192.168.0.100/readarr"`
-* `readarr_api_key`
-  * API key Searcharr should use to interact with the Readarr API
-  * Type: string
-  * Example: `readarr_api_key = "9098576385d18446b7d2617b42e5cef1"`
-* `readarr_quality_profile_id`
-  * Readarr quality profile(s) to make available through Searcharr
-  * Type: List (also allows a single string)
-  * Example: `readarr_quality_profile_id = ["eBook", "Spoken"]`
-  * Note: You can use the exact profile name or profile id (or a mix)
-  * Note: Include multiple profiles in the list to allow the user to choose
-  * Note: Include only one profile in the list to prevent users from choosing
-* `readarr_metadata_profile_id`
-  * Readarr metadata profile(s) to make available through Searcharr
-  * Type: List (also allows a single string)
-  * Example: `readarr_metadata_profile_id = ["Standard"]`
-  * Note: You can use the exact profile name or profile id (or a mix)
-  * Note: Include multiple profiles in the list to allow the user to choose
-  * Note: Include only one profile in the list to prevent users from choosing
-* `readarr_add_monitored`
-  * Add series to Readarr as "monitored"
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `readarr_add_monitored = True`
-* `readarr_search_on_add`
-  * Tell Readarr to start searching for each movie when it's added
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `readarr_add_monitored = True`
-* `readarr_tag_with_username`
-  * Add a tag to each book added to Readarr, indicating which Telegram user added the book
-  * Type: boolean
-  * Options: `True` or `False`
-  * Example: `readarr_tag_with_username = True`
-  * Note: Tag format will be `searcharr-<username>` if the user has a Telegram username, otherwise `searcharr-<userid>` (the user's numeric Telegram user id)
-* `readarr_forced_tags`
-  * Tags that Searcharr should add to every book
-  * Type: list
-  * Example: `readarr_forced_tags = ["searcharr", "friends-and-family"]`
-  * Example: `readarr_forced_tags = []` (to not force the addition of any tags)
-* `readarr_allow_user_to_select_tags`
-  * Allow the user to select one or more tags when adding a book
-  * Type: bool
-  * Example: `readarr_allow_user_to_select_tags = True`
-  * Example: `readarr_allow_user_to_select_tags = False`
-* `readarr_user_selectable_tags`
-  * Tags to present to the user when adding a book
-  * Type: list
-  * Example: `readarr_user_selectable_tags = []` (to allow user to select from all tags that exist in Radarr)
-  * Example: `readarr_user_selectable_tags = ["tag-1", "tag-2"]`
-  * Note: Tags added to this list will be created in Readarr if they don't already exist
-  * Note: Leave the list empty to allow the user to select from all tags that exist in Readarr
-* `readarr_book_command_aliases`
-  * Set the command(s) the bot should honor for adding books to Readarr
-  * Type: list
-  * Example: `readarr_book_command_aliases = ["book"]`
-  * Example: `readarr_book_command_aliases = ["book", "b"]`
-  * Example: `readarr_book_command_aliases = ["b"]`
-  * Note: Telegram does not support diacritical characters for commands.
-* `readarr_book_paths`
-  * Root folders users can pick from when adding a book to Readarr
-  * Type: list
-  * Example: `readarr_book_paths = ["/books", "/other-books"]`
-  * Example: `readarr_movie_paths = ["/books"]`
-  * Note: You can use the root folder id or the full path, but the path must match exactly what's in Readarr
-  * Note: Leave the list empty to enable all root folders configured in Readarr (e.g. `readarr_book_paths = []`)
+Starting with **3.5.0-beta.1**, configuration can also come entirely or partly from environment variables. This is currently available on the beta branch and the toddrob/searcharr:beta image; the stable latest image will gain it in the next release. See [Environment variables](Environment-Variables) for naming, JSON list syntax, Compose examples, and migration instructions.
+
+The priority is **environment variables > data/settings.py > built-in defaults**. A root settings.py is automatically copied into data/ only if the data copy does not exist. When both files exist, the data copy is used. Environment overrides do not modify either file.
+
+## Required configuration
+
+Set tgram_token, and the URL and API key for each enabled service. Both services default to enabled; disable the one you do not use. Choose user and administrator passwords according to the authentication behavior described below. Quality profiles and root folders can be selected by name/path or numeric ID.
+
+All defaults below are built in for the new beta loader. Existing complete settings files continue to work. Values in Python files use Python syntax (True/False and lists); environment values use the formats in the environment-variable guide.
+
+## Searcharr bot
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `searcharr_password` | `''` | Password for regular-user authentication with `/start`. An empty value allows passwordless user registration. |
+| `searcharr_admin_password` | `''` | Password for administrator authentication with `/start`. Set this to enable new admin authentication; an empty value cannot authenticate an admin. |
+| `searcharr_language` | `'en-us'` | Language filename without `.yml`, such as `en-us` or `pt-br`. See [Language Translations](Language-Translations). |
+| `searcharr_start_command_aliases` | `['start']` | Authentication commands, without the leading slash. |
+| `searcharr_help_command_aliases` | `['help']` | Help commands, without the leading slash. |
+| `searcharr_users_command_aliases` | `['users']` | Administrator user-management commands, without the leading slash. |
+
+## Telegram
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `tgram_token` | `''` | Telegram bot token from [BotFather](https://core.telegram.org/bots#how-do-i-create-a-bot). Required. |
+
+## Sonarr
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `sonarr_enabled` | `True` | Enable Sonarr. Set to `False` if this installation only uses Radarr. |
+| `sonarr_url` | `''` | Sonarr base URL, including `http://` or `https://` and any URL base, e.g. `http://nas:8989` or `https://host/sonarr`. Required when enabled. |
+| `sonarr_api_key` | `''` | API key from Sonarr's Settings > General. Required when enabled. |
+| `sonarr_quality_profile_id` | `['HD - 720p/1080p']` | Quality-profile names or numeric IDs. Multiple entries prompt the user to choose; `[]` enables all profiles. |
+| `sonarr_add_monitored` | `True` | Mark added series as monitored. |
+| `sonarr_search_on_add` | `True` | Ask Sonarr to search for episodes when a series is added. |
+| `sonarr_tag_with_username` | `True` | Tag additions with `searcharr-<username>`, or `searcharr-<numeric Telegram user ID>` if no username is available. |
+| `sonarr_forced_tags` | `[]` | Tag names applied to every added series. Missing tags are created. `[]` adds no forced tags. |
+| `sonarr_allow_user_to_select_tags` | `True` | Allow the user to choose tags during the add flow. |
+| `sonarr_user_selectable_tags` | `[]` | Selectable tag names; missing tags are created. `[]` offers existing tags except forced tags and `searcharr-*` tags. |
+| `sonarr_series_command_aliases` | `['series']` | Series-search commands, without the leading slash; e.g. `["series", "tv"]`. |
+| `sonarr_series_paths` | `[]` | Exact Sonarr root-folder paths or numeric IDs. `[]` enables all configured folders; multiple entries prompt the user. |
+| `sonarr_season_monitor_prompt` | `False` | Prompt to monitor All, First, or Latest season(s). Otherwise all seasons are monitored when adding the series. |
+
+## Radarr
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `radarr_enabled` | `True` | Enable Radarr. Set to `False` if this installation only uses Sonarr. |
+| `radarr_url` | `''` | Radarr base URL, including `http://` or `https://` and any URL base, e.g. `http://nas:7878`. Required when enabled. |
+| `radarr_api_key` | `''` | API key from Radarr's Settings > General. Required when enabled. |
+| `radarr_quality_profile_id` | `['HD - 720p/1080p']` | Quality-profile names or numeric IDs. Multiple entries prompt the user to choose; `[]` enables all profiles. |
+| `radarr_add_monitored` | `True` | Mark added movies as monitored. |
+| `radarr_search_on_add` | `True` | Ask Radarr to search when a movie is added. |
+| `radarr_tag_with_username` | `True` | Tag additions with `searcharr-<username>`, or `searcharr-<numeric Telegram user ID>` if no username is available. |
+| `radarr_forced_tags` | `[]` | Tag names applied to every added movie. Missing tags are created. `[]` adds no forced tags. |
+| `radarr_allow_user_to_select_tags` | `True` | Allow the user to choose tags during the add flow. |
+| `radarr_user_selectable_tags` | `[]` | Selectable tag names; missing tags are created. `[]` offers existing tags except forced tags and `searcharr-*` tags. |
+| `radarr_min_availability` | `'released'` | Minimum movie availability: `announced`, `inCinemas`, or `released`. |
+| `radarr_movie_command_aliases` | `['movie']` | Movie-search commands, without the leading slash; e.g. `["movie", "m"]`. |
+| `radarr_movie_paths` | `[]` | Exact Radarr root-folder paths or numeric IDs. `[]` enables all configured folders; multiple entries prompt the user. |
+
+## Lists, authentication, and selection behavior
+
+- Profile lists and root-folder lists accept exact names/paths or positive integer IDs, including a mix such as ["HD - 720p/1080p", 2]. A single string or integer in a Python settings file is also accepted. Environment values must always be JSON arrays.
+- Empty profile or root-folder lists enable all entries configured in the corresponding service. If none of the supplied profiles/folders match, Searcharr logs a warning and uses all available entries. One available choice skips that prompt; several choices let the user select.
+- Tag settings contain tag names. Forced tags and user-selectable tags that do not exist are created during service initialization. An empty user-selectable list offers existing tags except forced tags and searcharr-* tags.
+- Command aliases omit the slash and must meet Telegram's command naming rules: lowercase letters, digits, and underscores, up to 32 characters. An empty alias list disables that command's registration.
+- Authenticate with /start followed by the configured password. Use private chat for passwords, particularly administrator authentication. Existing authorized users are stored in the database; changing a password does not revoke their existing access.
+- A blank regular-user password allows passwordless registration. A blank admin password cannot grant administrator access. Set a distinct nonempty admin password when administrators need to authenticate.
+- A series' season-monitor choice is made when it is initially added; Searcharr does not currently add additional seasons to a series it considers already present.
+
+For language setup, see [Language Translations](Language-Translations). For logging, see [Enable Debug Logging](Enable-Debug-Logging).
